@@ -4,9 +4,9 @@ import {config} from 'dotenv';
 import { connectDB, disconnectDB } from './config/db.js';
 
 
-
 // Import Routes
 import moviesRoutes from './routes/MoviesRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 
 config();
@@ -14,10 +14,13 @@ connectDB();
 
 const app = express();
 
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 //API ROUTES
 app.use('/movies', moviesRoutes);
-
+app.use('/auth', authRoutes);
 
 const server = app.listen(process.env.PORT || 3333, "0.0.0.0", () => {
   console.log(`Server running on PORT ${process.env.PORT}`);
